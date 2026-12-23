@@ -1,5 +1,7 @@
 import type { ClientMessage, ServerMessage } from '../shared/types.ts';
 
+const DEFAULT_RENDER_SERVER = 'https://amongback.onrender.com';
+
 function resolveWsUrl(): string {
   const envBase = (import.meta.env.VITE_SERVER_URL as string | undefined)?.trim();
   if (envBase) {
@@ -9,6 +11,18 @@ function resolveWsUrl(): string {
     }
     return `${normalized.replace(/^http/, 'ws')}/ws`;
   }
+
+  const host = window.location.hostname;
+  const isSameOriginHost =
+    host === 'localhost' ||
+    host === '127.0.0.1' ||
+    host.endsWith('.run.app') ||
+    host === 'amongback.onrender.com';
+
+  if (!isSameOriginHost) {
+    return `${DEFAULT_RENDER_SERVER.replace(/^http/, 'ws')}/ws`;
+  }
+
   const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
   return `${proto}//${window.location.host}/ws`;
 }

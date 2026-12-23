@@ -1,0 +1,6 @@
+{
+  "name": "Sarı Koridor — 3D Backrooms",
+  "description": "Telegram uyumlu, 3D birinci şahıs Backrooms sosyal çıkarım oyunu. Gerçek zamanlı yakınlık sesli sohbet, 24 benzersiz animasyonlu karakter, dinamik kapılar ve sabotaj mekanikleri.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
